@@ -31,3 +31,16 @@
     animation: none;
   }
 }
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/Archivo.ttf") format("ttf");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/InstrumentSans.ttf") format("ttf");
+  font-weight: 100 900;
+  font-display: swap;
+}

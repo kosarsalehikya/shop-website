@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -5,24 +6,9 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
-import { Archivo, Instrument_Sans } from "next/font/google";
 import { useCart } from "@/app/context/CartContext";
 
-/* Fonts (same pair as the hero and shop page) */
-
-const display = Archivo({
-  subsets: ["latin"],
-  weight: "800",
-  display: "swap",
-});
-
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-/* Design tokens (same as the hero and shop page) */
+/* Design tokens */
 
 const tokens = {
   "--paper": "#E7E5DE",
@@ -189,7 +175,7 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
     return (
       <div
         style={tokens}
-        className={`${body.className} ${SHELL} flex items-center justify-center`}
+        className={`font-instrument ${SHELL} flex items-center justify-center`}
       >
         <p role="status" className="animate-pulse text-sm text-(--muted)">
           Loading product…
@@ -204,12 +190,10 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
     return (
       <div
         style={tokens}
-        className={`${body.className} ${SHELL} flex items-center justify-center px-5 text-center`}
+        className={`font-instrument ${SHELL} flex items-center justify-center px-5 text-center`}
       >
         <div>
-          <h2
-            className={`${display.className} text-5xl uppercase leading-[0.9]`}
-          >
+          <h2 className="font-archivo text-5xl uppercase leading-[0.9]">
             Not found
           </h2>
 
@@ -278,10 +262,11 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
     <div
       ref={page}
       style={tokens}
-      className={`${body.className} ${SHELL} px-5 py-8 md:px-10 md:py-10`}
+      className={`font-instrument ${SHELL} px-5 py-8 md:px-10 md:py-10`}
     >
       <div className="mx-auto max-w-350">
-        {/* ── Back link ───────────────────────────────────────── */}
+        {/* Back link */}
+
         <Link
           href={`/shop/${currentProduct.category}`}
           className={`product-animate mb-8 inline-flex items-center gap-2 text-sm font-medium capitalize text-(--muted) transition-colors duration-300 hover:text-(--ink) ${FOCUS}`}
@@ -291,13 +276,13 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
         </Link>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* ── Gallery ───────────────────────────────────────── */}
+          {/* Gallery */}
+
           <section
             aria-label="Product images"
             className="product-image flex flex-col gap-5 lg:col-span-7"
           >
             <div className="relative h-90 sm:h-125 lg:h-155">
-              {/* soft ground shadow so the cut-out sits on the floor */}
               <div
                 aria-hidden="true"
                 className="absolute bottom-[4%] left-1/2 h-6 w-3/5 -translate-x-1/2 rounded-[50%] bg-(--ink)/15 blur-xl"
@@ -348,7 +333,8 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
             )}
           </section>
 
-          {/* ── Details ───────────────────────────────────────── */}
+          {/* Details */}
+
           <section className="flex flex-col lg:col-span-5 lg:pt-4">
             <p className="product-animate mb-4 text-sm capitalize text-(--muted)">
               {categoryName}
@@ -356,9 +342,7 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
               Rated {currentProduct.rating} out of 5
             </p>
 
-            <h1
-              className={`${display.className} product-animate text-[clamp(2.5rem,5.5vw,4.75rem)] uppercase leading-[0.92] tracking-[0.005em]`}
-            >
+            <h1 className="font-archivo product-animate text-[clamp(2.5rem,5.5vw,4.75rem)] uppercase leading-[0.92] tracking-[0.005em]">
               {currentProduct.title}
             </h1>
 
@@ -367,6 +351,7 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
             </p>
 
             {/* Price */}
+
             <div className="product-animate mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span className="text-4xl font-medium tracking-[-0.03em] md:text-5xl">
                 ${currentProduct.price.toFixed(2)}
@@ -386,6 +371,7 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
             </div>
 
             {/* Specs */}
+
             <dl className="product-animate mt-8 divide-y divide-(--ink)/15 border-y border-(--ink)/15 text-sm">
               <div className="flex items-center justify-between py-4">
                 <dt className="text-(--muted)">Brand</dt>
@@ -409,6 +395,7 @@ export default function ProductDetails({ productId }: ProductDetailsProps) {
             </dl>
 
             {/* Actions */}
+
             <div className="product-animate mt-8 flex flex-wrap items-center gap-3">
               <div
                 role="group"

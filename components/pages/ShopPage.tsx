@@ -1,21 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { CSSProperties } from "react";
-import { Archivo, Instrument_Sans } from "next/font/google";
 import CategoryProducts from "@/components/pages/CategoryProducts";
-
-/* Fonts */
-
-const display = Archivo({
-  subsets: ["latin"],
-  weight: "800",
-  display: "swap",
-});
-
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
 
 /* Design tokens */
 
@@ -48,19 +36,9 @@ function getLabel(slug: string) {
   return slug.replaceAll("-", " ").replace(/^./, (c) => c.toUpperCase());
 }
 
-export const metadata = {
-  title: "Shop",
-};
-
-type ShopPageProps = {
-  searchParams?: Promise<{
-    category?: string;
-  }>;
-};
-
-export default async function ShopPage({ searchParams }: ShopPageProps) {
-  const params = await searchParams;
-  const category = params?.category ?? "all";
+export default function ShopPage() {
+  const searchParams = useSearchParams();
+  const category = searchParams.get("category") ?? "all";
 
   const isAll = category === "all";
   const label = getLabel(category);
@@ -68,7 +46,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <main
       style={tokens}
-      className={`${body.className} min-h-screen bg-(--paper) text-(--ink)`}
+      className="font-instrument min-h-screen bg-(--paper) text-(--ink)"
     >
       {/* Header */}
 
@@ -79,9 +57,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               {isAll ? "Furniture for modern living" : "Shop by category"}
             </p>
 
-            <h1
-              className={`${display.className} text-[clamp(3.75rem,10vw,9rem)] uppercase leading-[0.86] tracking-[-0.02em]`}
-            >
+            <h1 className="font-Archivo text-[clamp(3.75rem,10vw,9rem)] uppercase leading-[0.86] tracking-[-0.02em]">
               {isAll ? "The collection" : label}
             </h1>
           </div>

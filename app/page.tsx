@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -5,25 +6,9 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
-import { Archivo, Instrument_Sans } from "next/font/google";
 import BrandMood from "@/components/pages/BrandMood";
-
 import ShopByCategory from "@/components/pages/ShopByCategory";
 import Contact from "@/components/pages/Contact";
-
-/* Fonts */
-
-const display = Archivo({
-  subsets: ["latin"],
-  weight: "variable",
-  display: "swap",
-});
-
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
 
 /* Design tokens */
 
@@ -134,7 +119,7 @@ export default function FurnitureBanner() {
         ref={root}
         aria-labelledby="hero-title"
         style={tokens}
-        className={`${body.className} relative overflow-hidden bg-(--paper) px-5 py-10 text-(--ink) md:h-[calc(100svh-var(--header-h,72px))] md:min-h-155 md:px-10 md:py-8`}
+        className="font-instrument relative overflow-hidden bg-(--paper) px-5 py-10 text-(--ink) md:h-[calc(100svh-var(--header-h,72px))] md:min-h-155 md:px-10 md:py-8"
       >
         <div className="mx-auto grid h-full w-full max-w-350 grid-cols-1 gap-10 md:grid-cols-12 md:grid-rows-[auto_minmax(0,1fr)] md:gap-x-10 md:gap-y-8">
           {/* Headline */}
@@ -147,7 +132,7 @@ export default function FurnitureBanner() {
             <h1
               id="hero-title"
               aria-label="Make space"
-              className={`${display.className} text-[clamp(5rem,11.5vw,11rem)] uppercase leading-[0.88] tracking-[0.005em]`}
+              className="font-archivo text-[clamp(5rem,11.5vw,11rem)] uppercase leading-[0.88] tracking-[0.005em]"
             >
               <Line text="Make" />
               <Line text="Space" />

@@ -1,20 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Archivo, Instrument_Sans } from "next/font/google";
-
-const display = Archivo({
-  subsets: ["latin"],
-  weight: "variable",
-});
-
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 const HOME_CATEGORIES = [
   "furniture",
@@ -71,14 +59,13 @@ export default function FeaturedProducts() {
   return (
     <section className="bg-[#E7E5DE] px-5 py-24 text-[#1B1C19] md:px-10 md:py-32">
       <div className="mx-auto max-w-350">
-
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className={`${body.className} mb-4 text-xs uppercase tracking-[0.2em] text-[#70533D]`}>
+            <p className="font-instrument mb-4 text-xs uppercase tracking-[0.2em] text-[#70533D]">
               Selected for your space
             </p>
 
-            <h2 className={`${display.className} text-5xl uppercase leading-none tracking-[-0.05em] md:text-7xl`}>
+            <h2 className="font-archivo text-5xl uppercase leading-none tracking-[-0.05em] md:text-7xl">
               Featured
               <br />
               Products.
@@ -87,18 +74,18 @@ export default function FeaturedProducts() {
 
           <Link
             href="/shop"
-            className={`${body.className} border-b border-[#70533D] pb-2 text-sm transition-colors hover:text-[#70533D]`}
+            className="font-instrument border-b border-[#70533D] pb-2 text-sm transition-colors hover:text-[#70533D]"
           >
             View all products ↗
           </Link>
         </div>
 
         {loading ? (
-          <p className={`${body.className} py-16 text-center text-[#666A5F]`}>
+          <p className="font-instrument py-16 text-center text-[#666A5F]">
             Loading products...
           </p>
         ) : products.length === 0 ? (
-          <p className={`${body.className} py-16 text-center text-[#666A5F]`}>
+          <p className="font-instrument py-16 text-center text-[#666A5F]">
             No products available.
           </p>
         ) : (
@@ -119,7 +106,7 @@ export default function FeaturedProducts() {
                     className="object-contain p-5 transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  <span className={`${body.className} absolute left-4 top-4 text-xs text-[#666A5F]`}>
+                  <span className="font-instrument absolute left-4 top-4 text-xs text-[#666A5F]">
                     0{index + 1}
                   </span>
 
@@ -130,16 +117,16 @@ export default function FeaturedProducts() {
 
                 <div className="mt-5 flex items-start justify-between gap-3">
                   <div>
-                    <h3 className={`${body.className} text-base font-medium`}>
+                    <h3 className="font-instrument text-base font-medium">
                       {product.title}
                     </h3>
 
-                    <p className={`${body.className} mt-2 text-xs text-[#666A5F]`}>
+                    <p className="font-instrument mt-2 text-xs text-[#666A5F]">
                       {product.category.replaceAll("-", " ")}
                     </p>
                   </div>
 
-                  <span className={`${body.className} shrink-0 text-sm`}>
+                  <span className="font-instrument shrink-0 text-sm">
                     ${product.price}
                   </span>
                 </div>
